@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MINO & JANE JOAN RESTURANT – Fresh Food Delivered Fast</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <div class="modal-bg" id="auth-modal" style="display:flex;">
+    <div class="modal" id="login-modal">
+      <h2>Login</h2>
+      <div class="error" id="login-error"></div>
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" required>
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" required>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <div>
+        Don't have an account? <span class="switch-link" id="show-register" style="color:#ff9800;cursor:pointer;">Register</span>
+      </div>
+    </div>
+    <div class="modal" id="register-modal" style="display:none;">
+      <h2>Create Account</h2>
+      <div class="error" id="register-error"></div>
+      <form id="register-form">
+        <label for="register-email">Email</label>
+        <input type="email" id="register-email" required>
+        <label for="register-password">Password</label>
+        <input type="password" id="register-password" required>
+        <label for="register-confirm">Confirm Password</label>
+        <input type="password" id="register-confirm" required>
+        <button class="btn" type="submit">Register</button>
+      </form>
+      <div>
+        Already have an account? <span class="switch-link" id="show-login" style="color:#ff9800;cursor:pointer;">Login</span>
+      </div>
+    </div>
+  </div>
+  <div id="main-content" style="display:none;">
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">MINO & JANE JOAN RESTURANT</div>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+          <button id="logout-btn" class="btn" style="margin-left:20px;display:none;">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Fresh Food Delivered Fast</h1>
+        <p>Delicious meals, delivered to your door in minutes. Order now and taste the difference!</p>
+        <a href="#menu" class="btn">Order Now</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="features">
+        <div class="feature">
+          <i class="fas fa-bolt"></i>
+          <h3>Lightning Fast Delivery</h3>
+          <p>Get your food hot and fresh in under 30 minutes, guaranteed!</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-leaf"></i>
+          <h3>Fresh & Local Ingredients</h3>
+          <p>We use only the freshest, locally sourced ingredients in every dish.</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-headset"></i>
+          <h3>24/7 Live Support</h3>
+          <p>Our team is always here to help you with your order, anytime.</p>
+        </div>
+        <div class="feature">
+          <i class="fas fa-award"></i>
+          <h3>Top Rated Chefs</h3>
+          <p>Our award-winning chefs bring you world-class flavors and creativity.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" id="menu">
+      <div class="section-title">Popular Dishes</div>
+      <div class="dishes" id="dishes-list">
+        <div class="dish" data-name="Margherita Pizza" data-price="12.99">
+          <img src="IMG_4180-margherita-pizza.jpg" alt="Margherita Pizza">
+          <h3>Margherita Pizza</h3>
+          <span class="price">UG.sh35800</span>
+          <p>Classic pizza with fresh mozzarella, basil, and tomato sauce.</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        </div>
+        <div class="dish" data-name="Chicken Burger" data-price="9.99">
+          <img src="88.jpg" alt="Chicken Burger">
+          <h3>Chicken Burger</h3>
+          <span class="price">UG.sh18999</span>
+          <p>Juicy grilled chicken, lettuce, tomato, and our special sauce.</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        </div>
+        <div class="dish" data-name="Caesar Salad" data-price="8.49">
+          <img src="BOILED_YAM.jpg" alt="Caesar Salad">
+          <h3>Yams</h3>
+          <span class="price">UG.sh6800</span>
+          <p>well prepared root tuber food available all time place your order</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        </div>
+        <div class="dish" data-name="Veggie Wrap" data-price="7.99">
+          <img src="Vegetarian-Wraps-Super-Tasty-recipe.jpg" alt="Veggie Wrap">
+          <h3>Veggie Wrap</h3>
+          <span class="price">UG.sh25000</span>
+          <p>Fresh veggies and hummus wrapped in a soft tortilla.</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        </div>
+        <div class="dish" data-name="Berry Smoothie" data-price="4.99">
+          <img src="sddefault.jpg" alt="Berry Smoothie">
+          <h3>Cooked Matooke</h3>
+          <span class="price">UG.sh8500</span>
+          <p>Test our the best of the Baganda traditional food and it is available ofn our daily menu prepared.</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        </div>
+        <div class="dish" data-name="French Fries" data-price="3.99">
+          <img src="hl003-pix.jpg" alt="French Fries">
+          <h3>Sweet Potatoes</h3>
+          <span class="price">UG.sh3999</span>
+          <p>one of the best local foods we have . Try make our order.</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div style="text-align:center; margin: 30px 0;">
+        <a href="dishes.html" class="btn" id="more-dishes-btn">More Dishes</a>
+      </div>
+    </div>
+
+
+    <div class="container" id="checkout" style="display:none;">
+      <div class="section-title">Checkout</div>
+      <form id="checkout-form">
+        <label for="customer-name">Name</label>
+        <input type="text" id="customer-name" required>
+        <label for="customer-address">Address</label>
+        <input type="text" id="customer-address" required>
+        <label for="customer-phone">Phone</label>
+        <input type="tel" id="customer-phone" required>
+        <label for="payment-method">Payment Method</label>
+        <select id="payment-method" required>
+          <option value="">Select</option>
+          <option value="card">Credit/Debit Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="cash">Cash on Delivery</option>
+          <option value="mobile">Mobile Money</option>
+        </select>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fas fa-money-bill-wave"></i>
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <button class="btn" type="submit">Place Order</button>
+      </form>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        "DelishExpress is my go-to for quick, tasty <br>meals. The delivery is always on time and <br>the food is fresh!"
+        <strong>- Sarah L.</strong>
+      </div>
+      <div class="testimonial">
+        "I love the variety and the customer <br>service is top-notch. Highly recommend!"
+        <strong>- Mike D.</strong>
+      </div>
+      <div class="testimonial">
+        "The best online restaurant experience! Easy <br>ordering, fast delivery, and the food is <br>always delicious."
+        <strong>- Priya S.</strong>
+      </div>
+      <p><
+      <button>Read more >></button>
+    </div>
+
+    <div class="container" id="how">
+      <div class="section-title">How It Works</div>
+      <div class="steps">
+        <div class="step">
+          <i class="fas fa-utensils"></i>
+          <h4>1. Browse Menu</h4>
+          <p>Explore our delicious menu and pick your favorites.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-shopping-cart"></i>
+          <h4>2. Place Your Order</h4>
+          <p>Add items to your cart and checkout in seconds.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-motorcycle"></i>
+          <h4>3. Track Delivery</h4>
+          <p>Get real-time updates as your food is on the way.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-smile"></i>
+          <h4>4. Enjoy Your Meal</h4>
+          <p>Sit back, relax, and enjoy your fresh meal at home.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <h4>Frequently Asked Questions</h4>
+        <p><strong>Which areas do you deliver to?</strong><br>We deliver across the city. Enter your address at checkout to confirm availability.</p>
+        <p><strong>What is your refund policy?</strong><br>If you’re not satisfied, contact us within 24 hours for a full refund or replacement.</p>
+        <p><strong>How do I track my order?</strong><br>After checkout, you’ll receive a tracking link via SMS and email.</p>
+      </div>
+    </div>
+
+    <div class="container" id="about">
+      <div class="section-title">About Us</div>
+      <div class="about">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Our Team">
+        </div>
+        <div class="about-content">
+          <h3>Who We Are</h3>
+          <p>
+            DelishExpress is the leading online restaurant and food delivery platform, serving thousands of happy customers every day. 
+            Our mission is to bring the best of global and local cuisine to your doorstep, prepared by top chefs and delivered by our friendly team.
+          </p>
+          <h3>Our Mission</h3>
+          <p>
+            We believe in quality, freshness, and outstanding customer care. Every meal is prepared with love and delivered with a smile.
+            We partner with local farmers and suppliers to ensure every ingredient is fresh and sustainable.
+          </p>
+          <h3>Why We're the Best</h3>
+          <ul>
+            <li>Over 100+ menu items from all over the world</li>
+            <li>Exclusive chef specials every week</li>
+            <li>Real-time order tracking and instant customer support</li>
+            <li>Eco-friendly packaging and delivery</li>
+            <li>Thousands of 5-star reviews from happy customers</li>
+          </ul>
+          <div class="team">
+            <div class="team-member">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Chef John">
+              <div>Chef John<br><span style="font-size:0.9em;color:#888;">Head Chef</span></div>
+            </div>
+            <div class="team-member">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Chef Maria">
+              <div>Chef Maria<br><span style="font-size:0.9em;color:#888;">Pastry Chef</span></div>
+            </div>
+            <div class="team-member">
+              <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Delivery Mike">
+              <div>Delivery Mike<br><span style="font-size:0.9em;color:#888;">Logistics Lead</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+ <div class="container" id="contact">
+      <div class="section-title">Contact Us</div>
+      <div class="contact-section">
+        <form class="contact-form">
+          <h3>Send a Message</h3>
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your Name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@email.com" required>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="(256) 702-984673">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="How can we help?" required></textarea>
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p><strong>Address:</strong> 123 Food Street,Makerere Kavule,kampala Uganda</p>
+          <p><strong>Phone:</strong> 0786647091</p>
+          <p><strong>Email:</strong> <a href="mailto:support@delishexpress.com">support@delishexpress.com</a></p>
+          <div class="social-links">
+            <a href="https://facebook.com/" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/1234567890" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="container" id="order-success" style="display:none;">
+      <div class="order-success">
+        <h2>Thank you for your order!</h2>
+        <p>Your order has been received and is being prepared. You’ll get a confirmation SMS soon.</p>
+        <div class="order-summary" id="order-summary">
+
+        </div>
+        <p style="margin-top:20px;">Questions? <a href="#contact" style="color:#fff;text-decoration:underline;">Contact us</a></p>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        &copy; 2025 MINO & JANE JOAN RESTURANT. All rights reserved.<br>
+        <a href="#home">Home</a> | 
+        <a href="#menu">Menu</a> | 
+        <a href="#cart">Cart</a> | 
+        <a href="#how">How It Works</a> | 
+        <a href="#about">About</a> | 
+        <a href="#contact">Contact</a>
+      </div>
+      <div style="margin-top:10px;">
+        <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <div style="margin-top:10px;">
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    
+    const authModal = document.getElementById('auth-modal');
+    const mainContent = document.getElementById('main-content');
+    const loginModal = document.getElementById('login-modal');
+    const registerModal = document.getElementById('register-modal');
+    const showRegister = document.getElementById('show-register');
+    const showLogin = document.getElementById('show-login');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const loginError = document.getElementById('login-error');
+    const registerError = document.getElementById('register-error');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('users') || '[]');
+    }
+    function setUsers(users) {
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+    function setLoggedIn(email) {
+      localStorage.setItem('loggedIn', email);
+    }
+    function getLoggedIn() {
+      return localStorage.getItem('loggedIn');
+    }
+    function logout() {
+      localStorage.removeItem('loggedIn');
+      authModal.style.display = 'flex';
+      mainContent.style.display = 'none';
+      if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+
+    showRegister.onclick = () => {
+      loginModal.style.display = 'none';
+      registerModal.style.display = 'block';
+      loginError.textContent = '';
+      registerError.textContent = '';
+    };
+    showLogin.onclick = () => {
+      registerModal.style.display = 'none';
+      loginModal.style.display = 'block';
+      loginError.textContent = '';
+      registerError.textContent = '';
+    };
+
+    // Register
+    registerForm.onsubmit = function(e) {
+      e.preventDefault();
+      const email = document.getElementById('register-email').value.trim();
+      const password = document.getElementById('register-password').value;
+      const confirm = document.getElementById('register-confirm').value;
+      if (password.length < 6) {
+        registerError.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+      if (password !== confirm) {
+        registerError.textContent = 'Passwords do not match.';
+        return;
+      }
+      let users = getUsers();
+      if (users.find(u => u.email === email)) {
+        registerError.textContent = 'Email already registered.';
+        return;
+      }
+      users.push({ email, password });
+      setUsers(users);
+      setLoggedIn(email);
+      authModal.style.display = 'none';
+      mainContent.style.display = 'block';
+      if (logoutBtn) logoutBtn.style.display = 'inline-block';
+    };
+
+    // Login
+    loginForm.onsubmit = function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      let users = getUsers();
+      const user = users.find(u => u.email === email && u.password === password);
+      if (!user) {
+        loginError.textContent = 'Invalid email or password.';
+        return;
+      }
+      setLoggedIn(email);
+      authModal.style.display = 'none';
+      mainContent.style.display = 'block';
+      if (logoutBtn) logoutBtn.style.display = 'inline-block';
+    };
+
+    // Logout button
+    if (logoutBtn) {
+      logoutBtn.onclick = logout;
+    }
+
+    // On page load, check login
+    window.onload = function() {
+      if (getLoggedIn()) {
+        authModal.style.display = 'none';
+        mainContent.style.display = 'block';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      } else {
+        authModal.style.display = 'flex';
+        mainContent.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      }
+    };
+
+    // --- Cart and Checkout Logic ---
+    document.addEventListener('DOMContentLoaded', function() {
+      // Hamburger menu toggle
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+          navLinks.classList.toggle('open');
+        });
+      }
+
+      // Cart logic
+      let cart = [];
+      function updateCart() {
+        const cartItemsDiv = document.getElementById('cart-items');
+        const cartTotalDiv = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        if (!cartItemsDiv) return;
+        cartItemsDiv.innerHTML = '';
+        let total = 0;
+        if (cart.length === 0) {
+          cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+          cartTotalDiv.innerHTML = '';
+          if (checkoutBtn) checkoutBtn.style.display = 'none';
+          return;
+        }
+        cart.forEach((item, idx) => {
+          cartItemsDiv.innerHTML += `
+            <div>
+              ${item.name} x${item.qty} - $${(item.price * item.qty).toFixed(2)}
+              <button onclick="removeFromCart(${idx})">Remove</button>
+            </div>
+          `;
+        });
+        cartTotalDiv.innerHTML = `<strong>Total: $${cart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2)}</strong>`;
+        if (checkoutBtn) checkoutBtn.style.display = 'inline-block';
+      }
+      window.removeFromCart = function(idx) {
+        cart.splice(idx, 1);
+        updateCart();
+      };
+
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const dish = this.closest('.dish');
+          const name = dish.getAttribute('data-name');
+          const price = parseFloat(dish.getAttribute('data-price'));
+          const existing = cart.find(item => item.name === name);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({ name, price, qty: 1 });
+          }
+          updateCart();
+          window.location.hash = '#cart';
+        });
+      });
+
+      // Checkout logic
+      const checkoutBtn = document.getElementById('checkout-btn');
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', function() {
+          document.getElementById('checkout').style.display = 'block';
+          window.location.hash = '#checkout';
+        });
+      }
+      const checkoutForm = document.getElementById('checkout-form');
+      if (checkoutForm) {
+        checkoutForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // Show order summary
+          let summaryHtml = '<h4>Order Summary</h4><ul>';
+          let total = 0;
+          cart.forEach(item => {
+            summaryHtml += `<li>${item.qty}x ${item.name} - $${(item.price * item.qty).toFixed(2)}</li>`;
+            total += item.price * item.qty;
+          });
+          summaryHtml += `</ul><p><strong>Total:</strong> $${total.toFixed(2)}</p>`;
+          summaryHtml += `<p><strong>Delivery to:</strong> ${document.getElementById('customer-address').value}</p>`;
+          summaryHtml += `<p><strong>Payment Method:</strong> ${document.getElementById('payment-method').options[document.getElementById('payment-method').selectedIndex].text}</p>`;
+          document.getElementById('order-summary').innerHTML = summaryHtml + `<p><strong>Estimated Delivery:</strong> 25–35 minutes</p>`;
+          cart = [];
+          updateCart();
+          document.getElementById('checkout').style.display = 'none';
+          document.getElementById('order-success').style.display = 'block';
+          window.location.hash = '#order-success';
+        });
+      }
+
+      // Contact form fake submit
+      const contactForm = document.querySelector('.contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Thank you for contacting us! We will get back to you soon.');
+          this.reset();
+        });
+      }
+
+      // Initialize cart on page load
+      updateCart();
+    });
+  </script>
+</body>
+</html>

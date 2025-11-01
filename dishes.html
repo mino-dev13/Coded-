@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Dishes – MINO & JANE JOAN RESTURANT</title>
+  <link rel="stylesheet" href="dishes.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">MINO & JANE JOAN RESTURANT</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#menu">Menu</a></li>
+          <li><a href="index.html#cart">Cart</a></li>
+          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <a href="index.html" class="btn" style="margin-left:20px;">Back</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <div class="section-title">All Dishes</div>
+    <div style="text-align:center; margin-bottom:30px;">
+      <label for="category-select" style="font-weight:600; margin-right:10px;">Choose Category:</label>
+      <select id="category-select" class="btn" style="padding:10px 20px; min-width:160px;">
+        <option value="all">All</option>
+        <option value="pizza">Pizza</option>
+        <option value="burgers">Burgers</option>
+        <option value="salads">Salads</option>
+        <option value="wraps">Wraps</option>
+        <option value="drinks">Drinks</option>
+        <option value="fries">Fries</option>
+        <option value="seafood">Seafood</option>
+        <option value="steak">Steak</option>
+        <option value="pasta">Pasta</option>
+        <option value="indian">Indian</option>
+        <option value="asian">Asian</option>
+        <option value="vegan">Vegan</option>
+        <option value="desserts">Desserts</option>
+      </select>
+    </div>
+    <div class="dishes" id="all-dishes-list">
+      <!-- Dishes will be rendered by JS -->
+    </div>
+  </div>
+  <footer>
+    <div>
+      &copy; 2025 MINO & JANE JOAN RESTURANT. All rights reserved.<br>
+      <a href="index.html#home">Home</a> | 
+      <a href="index.html#menu">Menu</a> | 
+      <a href="index.html#cart">Cart</a> | 
+      <a href="index.html#how">How It Works</a> | 
+      <a href="index.html#about">About</a> | 
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div style="margin-top:10px;">
+      <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div style="margin-top:10px;">
+      <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+  </footer>
+  <script>
+    // Hamburger menu toggle for mobile
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+    }
+
+    // Dishes data with categories
+    const dishes = [
+      {
+        name: "Margherita Pizza",
+        price: 35000,
+        category: "pizza",
+        img: "IMG_4180-margherita-pizza.jpg",
+        desc: "Classic pizza with fresh mozzarella, basil, and tomato sauce."
+      },
+      {
+        name: "Pepperoni Pizza",
+        price: 28000,
+        category: "pizza",
+        img:"11.png",
+        desc: "Loaded with spicy pepperoni, mozzarella, and tomato sauce."
+      },
+      {
+        name: "Chicken Burger",
+        price:18000,
+        category: "burgers",
+        img: "88.jpg",
+        desc: "Juicy grilled chicken, lettuce, tomato, and our special sauce."
+      },
+      {
+        name: "Beef Burger",
+        price:15000,
+        category: "burgers",
+        img: "66.jpg",
+        desc: "Classic beef patty, cheddar cheese, pickles, and ketchup."
+      },
+      {
+        name: "Caesar Salad",
+        price:15000,
+        category: "salads",
+        img: "css.jpg",
+        desc: "Crisp romaine, parmesan, croutons, and creamy Caesar dressing."
+      },
+      {
+        name: "Greek Salad",
+        price: 18500,
+        category: "salads",
+        img: "55.jpg",
+        desc: "Fresh tomatoes, cucumber, olives, feta cheese, and olive oil."
+      },
+      {
+        name: "Veggie Wrap",
+        price: 10000,
+        category: "wraps",
+        img: "44.jpg",
+        desc: "Fresh veggies and hummus wrapped in a soft tortilla."
+      },
+      {
+        name: "Chicken Wrap",
+        price: 12600,
+        category: "wraps",
+        img: "3.jpg",
+        desc: "Grilled chicken, lettuce, tomato, and ranch dressing."
+      },
+      {
+        name: "Berry Smoothie",
+        price: 7000,
+        category: "drinks",
+        img: "22.jpg",
+        desc: "Mixed berries, yogurt, and honey blended to perfection."
+      },
+      {
+        name: "Fresh Lemonade",
+        price: 5600,
+        category: "drinks",
+        img: "le.jpg",
+        desc: "Refreshing lemonade made with real lemons."
+      },
+      {
+        name: "French Fries",
+        price: 8500,
+        category: "fries",
+        img: "fr.jpg",
+        desc: "Golden, crispy fries served with ketchup or mayo."
+      },
+      {
+        name: "Sweet Potato Fries",
+        price: 6400,
+        category: "fries",
+        img: "swe.jpg",
+        desc: "Crispy sweet potato fries with spicy dip."
+      },
+      {
+        name: "Grilled Salmon",
+        price: 45000,
+        category: "seafood",
+        img: "ge.jpg",
+        desc: "Fresh salmon fillet grilled to perfection, served with lemon butter sauce and seasonal veggies."
+      },
+      {
+        name: "Shrimp Stir Fry",
+        price:38000,
+        category: "seafood",
+        img: "shr.jpg",
+        desc: "Shrimp sautéed with vegetables in a savory Asian sauce."
+      },
+      {
+        name: "Beef Steak",
+        price: 20000,
+        category: "steak",
+        img: "bef.jpg",
+        desc: "Juicy beef steak cooked to your liking, served with mashed potatoes and grilled asparagus."
+      },
+      {
+        name: "Pasta Alfredo",
+        price: 12000,
+        category: "pasta",
+        img: "23.jpg",
+        desc: "Creamy Alfredo sauce tossed with fettuccine pasta and parmesan cheese."
+      },
+      {
+        name: "Spaghetti Bolognese",
+        price: 8000,
+        category: "pasta",
+        img: "ss.jpg",
+        desc: "Classic Italian pasta with rich beef and tomato sauce."
+      },
+      {
+        name: "Chicken Tikka",
+        price: 32000,
+        category: "indian",
+        img: "chi.jpg",
+        desc: "Spicy marinated chicken grilled and served with mint chutney and naan bread."
+      },
+      {
+        name: "Vegetable Curry",
+        price: 10000,
+        category: "indian",
+        img: "bg.jpg",
+        desc: "Mixed vegetables cooked in aromatic Indian spices."
+      },
+      {
+        name: "Sushi Platter",
+        price: 34000,
+        category: "asian",
+        img: "00.jpg",
+        desc: "Assorted sushi rolls with fresh fish, avocado, and wasabi. Served with soy sauce and pickled ginger."
+      },
+      {
+        name: "Vegan Buddha Bowl",
+        price: 20000,
+        category: "vegan",
+        img: "",
+        desc: "Quinoa, chickpeas, roasted veggies, avocado, and tahini dressing. 100% plant-based."
+      },
+      {
+        name: "Vegan Lentil Soup",
+        price: 13000,
+        category: "vegan",
+        img: "vegan-lentil-soup-recipe-5.jpg",
+        desc: "Hearty lentil soup with carrots, celery, and spices."
+      },
+      {
+        name: "Chocolate Lava Cake",
+        price: 12000,
+        category: "desserts",
+        img: "21.jpg",
+        desc: "Warm chocolate cake with a gooey molten center, served with vanilla ice cream."
+      },
+      {
+        name: "Cheesecake",
+        price: 15000,
+        category: "desserts",
+        img:"chs.jpg",
+        desc: "Creamy cheesecake with a graham cracker crust and berry topping."
+      }
+    ];
+
+    // Render dishes by category
+    function renderDishes(category) {
+      const list = document.getElementById('all-dishes-list');
+      list.innerHTML = '';
+      let filtered = category === 'all' ? dishes : dishes.filter(d => d.category === category);
+      if (filtered.length === 0) {
+        list.innerHTML = '<div style="text-align:center;width:100%;">No dishes found in this category.</div>';
+        return;
+      }
+      filtered.forEach(dish => {
+        const dishDiv = document.createElement('div');
+        dishDiv.className = 'dish';
+        dishDiv.setAttribute('data-name', dish.name);
+        dishDiv.setAttribute('data-price', dish.price);
+        dishDiv.innerHTML = `
+          <img src="${dish.img}" alt="${dish.name}">
+          <h3>${dish.name}</h3>
+          <span class="price">UG.sh${dish.price.toFixed(2)}</span>
+          <p>${dish.desc}</p>
+          <button class="btn add-to-cart">Add to Cart</button>
+        `;
+        list.appendChild(dishDiv);
+      });
+      // Add cart logic to new buttons
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.onclick = function() {
+          const dish = this.closest('.dish');
+          const name = dish.getAttribute('data-name');
+          const price = parseFloat(dish.getAttribute('data-price'));
+          const existing = cart.find(item => item.name === name);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({ name, price, qty: 1 });
+          }
+          updateCart();
+          alert(name + " added to cart!");
+        }
+      });
+    }
+
+    // Initial render
+    renderDishes('all');
+
+    // Filter dishes by category
+    document.getElementById('category-select').addEventListener('change', function() {
+      const category = this.value;
+      renderDishes(category);
+    });
+
+    // Cart logic for dishes page (shared with main site)
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    function updateCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+  </script>
+</body>
+</html>

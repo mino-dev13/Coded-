@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart – DelishExpress</title>
+  <link rel="stylesheet" href="dishes.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">DelishExpress</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="dishes.html">Dishes</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <a href="index.html" class="btn" style="margin-left:20px;">Back</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <div class="section-title">Your Cart</div>
+    <div id="cart-items"></div>
+    <div id="cart-total"></div>
+    <button class="btn" id="checkout-btn" style="display:none;padding:15px; border-radius:38px;background-color:white;"><a href="checkout.html" style="font-size:15px;color:orangered;text-decoration: none;font-weight: bold;">Proceed to Checkout</a></button>
+  </div>
+  <footer style="padding: 30px 10px 20px 10px; margin-top: 40px; border-radius: 0 0 12px 12px;">
+    <div>
+      &copy; 2025 DelishExpress. All rights reserved.
+    </div>
+  </footer>
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+    }
+
+    // Cart logic
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    function updateCart() {
+      const cartItemsDiv = document.getElementById('cart-items');
+      const cartTotalDiv = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      cartItemsDiv.innerHTML = '';
+      let total = 0;
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+        cartTotalDiv.innerHTML = '';
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+      cart.forEach((item, idx) => {
+        cartItemsDiv.innerHTML += `
+          <div>
+            <span>${item.name} x${item.qty} - $${(item.price * item.qty).toFixed(2)}</span>
+            <button onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        `;
+      });
+      cartTotalDiv.innerHTML = `<strong>Total: $${cart.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2)}</strong>`;
+      checkoutBtn.style.display = 'inline-block';
+    }
+    window.removeFromCart = function(idx) {
+      cart.splice(idx, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCart();
+    };
+    document.getElementById('checkout-btn').onclick = function() {
+      window.location.href = "checkout.html";
+    };
+    updateCart();
+  </script>
+</body>
+</html>

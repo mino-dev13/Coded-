@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – DelishExpress</title>
+  <link rel="stylesheet" href="dishes.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">DelishExpress</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="dishes.html">Dishes</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <a href="cart.html" class="btn" style="margin-left:20px;">Back to Cart</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <div class="section-title">Checkout</div>
+    <form id="checkout-form">
+      <label for="customer-name">Name</label>
+      <input type="text" id="customer-name" required>
+      <label for="customer-address">Address</label>
+      <input type="text" id="customer-address" required>
+      <label for="customer-phone">Phone</label>
+      <input type="tel" id="customer-phone" required>
+      <label for="payment-method">Payment Method</label>
+      <select id="payment-method" required>
+        <option value="">Select</option>
+        <option value="card">Credit/Debit Card</option>
+        <option value="paypal">PayPal</option>
+        <option value="cash">Cash on Delivery</option>
+        <option value="mobile">Mobile Money</option>
+      </select>
+      <div class="payment-icons" style="margin-bottom:10px;">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fas fa-money-bill-wave"></i>
+        <i class="fas fa-mobile-alt"></i>
+      </div>
+      <button class="btn" type="submit"style="font-size:15px;color:orangered;text-decoration: none;font-weight: bold; border-radius:38px; padding:15px;background-color:white;">Place Order</button>
+    </form>
+    <div id="order-summary"></div>
+  </div>
+  <footer>
+    <div>
+      &copy; 2025 DelishExpress. All rights reserved.
+    </div>
+  </footer>
+  <script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+  }
+
+  // Show order summary on submit
+  document.getElementById('checkout-form').onsubmit = function(e) {
+    e.preventDefault();
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    let summaryHtml = '<h4>Order Summary</h4><ul>';
+    let total = 0;
+    cart.forEach(item => {
+      summaryHtml += `<li>${item.qty}x ${item.name} - $${(item.price * item.qty).toFixed(2)}</li>`;
+      total += item.price * item.qty;
+    });
+    summaryHtml += `</ul><p><strong>Total:</strong> $${total.toFixed(2)}</p>`;
+    summaryHtml += `<p><strong>Delivery to:</strong> ${document.getElementById('customer-address').value}</p>`;
+    summaryHtml += `<p><strong>Payment Method:</strong> ${document.getElementById('payment-method').options[document.getElementById('payment-method').selectedIndex].text}</p>`;
+    summaryHtml += `<p><strong>Estimated Delivery:</strong> 25–35 minutes</p>`;
+    document.getElementById('order-summary').innerHTML = summaryHtml + `<div style="margin-top:20px;"><a href="delivery.html" class="btn">Track Delivery</a></div>`;
+    localStorage.removeItem('cart');
+    document.getElementById('checkout-form').style.display = 'none';
+  };
+</script>
+</body>
+</html>

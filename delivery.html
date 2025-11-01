@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delivery Status – MINO & JANE JOAN RESTURANT</title>
+  <link rel="stylesheet" href="dishes.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">MINO & JANE JOAN RESTURANT</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="dishes.html">Dishes</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <a href="index.html" class="btn" style="margin-left:20px;">Back</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <div class="section-title">Delivery Status</div>
+    <div id="delivery-status" style="text-align:center; margin-top:40px;">
+      <i class="fas fa-motorcycle" style="font-size:3em;color:#ff9800;"></i>
+      <h3>Your order is on the way!</h3>
+      <p>Estimated delivery time: <span id="delivery-time">25–35 minutes</span></p>
+      <div style="margin:30px auto;max-width:400px;">
+        <div style="background:#eee;border-radius:8px;padding:20px;">
+          <strong>Driver:</strong> Mike<br>
+          <strong>Contact:</strong> (123) 456-7890<br>
+          <strong>Current Location:</strong> Near Gourmet City Center
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <a href="index.html#contact" class="btn">Contact Support</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div>
+      &copy; 2025 MINO & JANE JOAN RESTURANT. All rights reserved.
+    </div>
+  </footer>
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+    }
+    // Simulate delivery time countdown
+    let minutes = 25 + Math.floor(Math.random() * 11); // 25-35 min
+    function updateTime() {
+      document.getElementById('delivery-time').textContent = minutes + " minutes";
+      if (minutes > 0) {
+        minutes--;
+        setTimeout(updateTime, 60000);
+      } else {
+        document.getElementById('delivery-status').innerHTML = "<h3>Your order has arrived!</h3><p>Enjoy your meal!</p>";
+      }
+    }
+    updateTime();
+  </script>
+</body>
+</html>
